@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cook-o-fy | Home</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts for aesthetic typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Global Page Styling ===== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #e8f0ea; /* soft sage green background */
+      color: #333;
+    }
+
+    /* ===== Navigation Bar ===== */
+    nav {
+      background: #a3b18a; /* sage green */
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background: #588157; /* darker sage green on hover */
+      color: #fff;
+    }
+
+    /* ===== Header Section with Left + Right Images ===== */
+    .header-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px;
+      background: linear-gradient(135deg, #a3b18a, #dad7cd);
+      color: white;
+    }
+    .header-wrapper img {
+      width: 120px;
+      height: 120px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .header-text {
+      text-align: center;
+      flex: 1;
+    }
+    .header-text h1 {
+      font-family: 'Playfair Display', serif; /* classy font for title */
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+    .header-text p {
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    /* ===== Main Content Container ===== */
+    .container {
+      padding: 50px;
+      text-align: center;
+    }
+    .container h2 {
+      font-family: 'Playfair Display', serif;
+      color: #344e41; /* deep green for headings */
+      margin-bottom: 10px;
+    }
+    .container p {
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    /* ===== Section Grid for Categories ===== */
+    .sections {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px; /* spacing between boxes */
+    }
+
+    /* Each box = image + title */
+    .section-box {
+      width: 220px;
+      text-align: center;
+    }
+
+    /* Image inside box */
+    .section-box a {
+      display: block;
+      width: 220px;
+      height: 220px;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .section-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* ensures image stays square */
+      transition: transform 0.4s ease;
+    }
+
+    /* Hover effect on image */
+    .section-box a:hover img {
+      transform: scale(1.1);
+    }
+    .section-box a:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Section Title below image */
+    .section-box h3 {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #344e41;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="quick.html">Quick Recipes</a>
+    <a href="cravings.html">Cravings</a>
+    <a href="healthy.html">Healthy Food</a>
+    <a href="dessert.html">Desserts</a>
+  </nav>
+
+  <!-- ===== Header Section with images and title ===== -->
+  <div class="header-wrapper">
+    <!-- Left image -->
+    <img src="https://i.pinimg.com/1200x/21/f5/fd/21f5fdac3786d961bbb5030ec861bb93.jpg" alt="Left Food Image">
+
+    <!-- Center text -->
+    <div class="header-text">
+      <h1>🍴 Cook-o-fy</h1>
+      <p>Your pocket recipe guide – quick, tasty & fun!</p>
+    </div>
+
+    <!-- Right image -->
+    <img src="https://i.pinimg.com/736x/de/59/71/de59718dfa8fe5bf62b2667100bcc986.jpg" alt="Right Food Image">
+  </div>
+
+  <!-- ===== Main Content (Section Grid) ===== -->
+  <div class="container">
+    <h2>✨ Explore Our Sections ✨</h2>
+    <p>Pick your mood and click to discover recipes.</p>
+
+    <!-- Flexbox Grid of Section Images -->
+    <div class="sections">
+
+      <!-- Quick Recipes -->
+      <div class="section-box">
+        <a href="quick.html">
+          <img src="https://www.eatwell101.com/wp-content/uploads/2016/08/quick-easy-meal-recipes.jpg" alt="Quick Recipes">
+        </a>
+        <h3>⚡ Quick Recipes</h3>
+      </div>
+
+      <!-- Cravings -->
+      <div class="section-box">
+        <a href="cravings.html">
+          <img src="https://i.pinimg.com/1200x/74/ee/ca/74eecaa0eba8dfdd6a57be18a71f22b0.jpg" alt="Cravings">
+        </a>
+        <h3>🍕 Cravings</h3>
+      </div>
+
+      <!-- ✅ Healthy Food (fixed link) -->
+      <div class="section-box">
+        <a href="healthy.html">
+          <img src="https://cdn.loveandlemons.com/wp-content/uploads/2020/01/how-to-make-avocado-toast.jpg" alt="Healthy Food">
+        </a>
+        <h3>🥗 Healthy Food</h3>
+      </div>
+
+      <!-- Desserts -->
+      <div class="section-box">
+        <a href="dessert.html">
+          <img src="https://i.pinimg.com/originals/20/af/d4/20afd481efb23e9c947e8450ede1718c.jpg" alt="Desserts">
+        </a>
+        <h3>🍩 Desserts</h3>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

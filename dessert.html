@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cook-o-fy | Desserts</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: rgb(246,182,167); /* soft dessert color */
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgb(222,135,122); /* darker shade of dessert theme */
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background: rgb(200,110,100);
+      color: #fff;
+    }
+
+    /* Header */
+    .header-wrapper {
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, rgb(246,182,167), rgb(255,220,200));
+      color: white;
+    }
+    .header-wrapper h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+    .header-wrapper p {
+      font-size: 20px;
+    }
+
+    /* Recipes Section */
+    .recipes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px;
+    }
+    .recipe-card {
+      width: 250px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .recipe-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    .recipe-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .recipe-card h3 {
+      margin: 15px;
+      font-size: 20px;
+      color: rgb(180,80,60);
+    }
+    .recipe-card p {
+      margin: 0 15px 15px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="quick.html">Quick Recipes</a>
+    <a href="cravings.html">Cravings</a>
+    <a href="healthy.html">Healthy Food</a>
+    <a href="dessert.html">Desserts</a>
+  </nav>
+
+  <!-- Header -->
+  <div class="header-wrapper">
+    <h1>🍩 Desserts</h1>
+    <p>Sweet treats to satisfy your cravings!</p>
+  </div>
+
+  <!-- Recipes Grid -->
+  <div class="recipes">
+    <!-- Recipe 1: Brownie -->
+    <div class="recipe-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.jX4CSlT_z5NuJ5gV91QgfgHaKX?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Brownie">
+      <h3>Chocolate Brownie</h3>
+      <p>Rich and fudgy chocolate brownies to delight your taste buds.</p>
+    </div>
+
+    <!-- Recipe 2: Ice Cream Sundae -->
+    <div class="recipe-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.RfTP57pgHOWfJNcgS77ciwHaHm?w=676&h=694&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ice Cream Sundae">
+      <h3>Ice Cream Sundae</h3>
+      <p>Creamy ice cream topped with syrup, nuts, and cherries.</p>
+    </div>
+
+    <!-- Recipe 3: Gulab Jamun -->
+    <div class="recipe-card">
+      <img src="https://static01.nyt.com/images/2023/10/19/multimedia/ND-Gulab-Jamun-tqgl/ND-Gulab-Jamun-tqgl-jumbo.jpg" alt="Gulab Jamun">
+      <h3>Gulab Jamun</h3>
+      <p>Classic Indian sweet soaked in fragrant sugar syrup.</p>
+    </div>
+  </div>
+</body>
+</html>
