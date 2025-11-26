@@ -41,9 +41,61 @@ router.post('/login', async (req, res) => {
 router.post('/:userId/favorites', async (req, res) => {
   try {
     const user = await User.findById(req.params.userId);
-    user.favorites.push(req.body.recipeId);
-    await user.save();
+    if (!user.favorites.includes(req.body.recipeId)) {
+      user.favorites.push(req.body.recipeId);
+      await user.save();
+    }
     res.json({ message: 'Added to favorites' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Remove from favorites
+router.delete('/:userId/favorites/:recipeId', async (req, res) => {
+  try {
+    const user = await User.findById(req.params.userId);
+    user.favorites = user.favorites.filter(id => id.toString() !== req.params.recipeId);
+    await user.save();
+    res.json({ message: 'Removed from favorites' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Save recipe
+router.post('/:userId/saved', async (req, res) => {
+  try {
+    const user = await User.findById(req.params.userId);
+    if (!user.savedRecipes.includes(req.body.recipeId)) {
+      user.savedRecipes.push(req.body.recipeId);
+      await user.save();
+    }
+    res.json({ message: 'Recipe saved' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Remove saved recipe
+router.delete('/:userId/saved/:recipeId', async (req, res) => {
+  try {
+    const user = await User.findById(req.params.userId);
+    user.savedRecipes = user.savedRecipes.filter(id => id.toString() !== req.params.recipeId);
+    await user.save();
+    res.json({ message: 'Recipe unsaved' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Get user favorites and saved recipes
+router.get('/:userId/recipes', async (req, res) => {
+  try {
+    const user = await User.findById(req.params.userId)
+      .populate('favorites')
+      .populate('savedRecipes');
+    res.json({ favorites: user.favorites, savedRecipes: user.savedRecipes });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

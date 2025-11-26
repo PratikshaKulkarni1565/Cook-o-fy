@@ -51,4 +51,32 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+// Like recipe
+router.post('/:id/like', async (req, res) => {
+  try {
+    const recipe = await Recipe.findByIdAndUpdate(
+      req.params.id,
+      { $inc: { likes: 1 } },
+      { new: true }
+    );
+    res.json({ likes: recipe.likes });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Share recipe
+router.post('/:id/share', async (req, res) => {
+  try {
+    const recipe = await Recipe.findByIdAndUpdate(
+      req.params.id,
+      { $inc: { shares: 1 } },
+      { new: true }
+    );
+    res.json({ shares: recipe.shares });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 module.exports = router;

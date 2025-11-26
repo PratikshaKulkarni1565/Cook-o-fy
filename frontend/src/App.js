@@ -9,6 +9,8 @@ import Search from './pages/Search';
 import IngredientSearch from './pages/IngredientSearch';
 import UploadRecipe from './pages/UploadRecipe';
 import AdminDashboard from './pages/AdminDashboard';
+import Profile from './pages/Profile';
+import Landing from './pages/Landing';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -28,15 +30,27 @@ function App() {
   if (!user) {
     return (
       <Router>
-        <Login setUser={setUser} />
+        <Routes>
+          <Route path="*" element={<Landing setUser={setUser} />} />
+        </Routes>
       </Router>
     );
   }
 
-  const addToFavorites = (recipe) => {
-    const newFavorites = [...favorites, recipe];
-    setFavorites(newFavorites);
-    localStorage.setItem('favorites', JSON.stringify(newFavorites));
+  const addToFavorites = async (recipe) => {
+    try {
+      await fetch(`http://localhost:5000/api/users/${user.id}/favorites`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ recipeId: recipe._id })
+      });
+      const newFavorites = [...favorites, recipe];
+      setFavorites(newFavorites);
+      localStorage.setItem('favorites', JSON.stringify(newFavorites));
+      alert('Added to favorites!');
+    } catch (error) {
+      console.error('Error adding to favorites:', error);
+    }
   };
 
   const handleLogout = () => {
@@ -56,6 +70,7 @@ function App() {
           <Route path="/ingredient-search" element={<IngredientSearch />} />
           <Route path="/upload" element={<UploadRecipe />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/profile" element={<Profile />} />
         </Routes>
       </div>
     </Router>

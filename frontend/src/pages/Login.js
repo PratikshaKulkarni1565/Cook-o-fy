@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-function Login({ setUser }) {
+function Login({ setUser, isSignup = false }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [loginType, setLoginType] = useState('user');
-  const [isRegister, setIsRegister] = useState(false);
+  const [isRegister, setIsRegister] = useState(isSignup);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -44,44 +44,97 @@ function Login({ setUser }) {
     }
   };
 
+  const inputStyle = {
+    width: '100%',
+    padding: '14px 16px',
+    margin: '8px 0',
+    border: '2px solid #ddd',
+    borderRadius: '10px',
+    fontSize: '1rem',
+    transition: 'border 0.3s',
+    outline: 'none'
+  };
+
   return (
-    <div className="container" style={{ padding: '60px 20px', textAlign: 'center' }}>
-      <div style={{ maxWidth: '400px', margin: '0 auto', background: 'white', padding: '40px', borderRadius: '15px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
-        <h2 style={{ color: '#344e41', marginBottom: '30px' }}>{isRegister ? 'Register' : 'Login'} to Cook-o-fy</h2>
+    <div style={{ 
+      minHeight: '100vh', 
+      display: 'flex', 
+      alignItems: 'center', 
+      justifyContent: 'center',
+      backgroundImage: 'url(https://images.unsplash.com/photo-1495195134817-aeb325a55b65?w=1600)',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      position: 'relative'
+    }}>
+      <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,0.6)' }} />
+      
+      <button
+        onClick={() => window.location.href = '/'}
+        style={{
+          position: 'absolute',
+          top: '20px',
+          left: '20px',
+          background: 'rgba(255,255,255,0.9)',
+          border: 'none',
+          padding: '10px 20px',
+          borderRadius: '8px',
+          cursor: 'pointer',
+          fontSize: '1rem',
+          fontWeight: '600',
+          color: '#344e41',
+          zIndex: 2,
+          boxShadow: '0 2px 10px rgba(0,0,0,0.2)'
+        }}
+      >
+        ← Back
+      </button>
+
+      <div style={{ position: 'relative', zIndex: 1, maxWidth: '450px', width: '90%', background: 'rgba(255,255,255,0.95)', padding: '50px 40px', borderRadius: '20px', boxShadow: '0 20px 60px rgba(0,0,0,0.5)', backdropFilter: 'blur(10px)' }}>
+        <div style={{ textAlign: 'center', marginBottom: '35px' }}>
+          <h1 style={{ fontSize: '2.5rem', color: '#344e41', margin: '0 0 10px 0' }}>🍳 Cook-o-fy</h1>
+          <h2 style={{ color: '#588157', fontSize: '1.5rem', margin: 0 }}>{isRegister ? 'Create Account' : 'Welcome Back'}</h2>
+          <p style={{ color: '#666', margin: '10px 0 0 0', fontSize: '0.95rem' }}>{isRegister ? 'Join our community of food lovers' : 'Login to continue your culinary journey'}</p>
+        </div>
         
         {!isRegister && (
-          <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+          <div style={{ display: 'flex', gap: '10px', marginBottom: '25px', background: '#f0f4f1', padding: '5px', borderRadius: '12px' }}>
             <button
               type="button"
               onClick={() => setLoginType('user')}
               style={{
                 flex: 1,
-                padding: '10px',
-                background: loginType === 'user' ? '#588157' : '#e8f0ea',
+                padding: '12px',
+                background: loginType === 'user' ? '#588157' : 'transparent',
                 color: loginType === 'user' ? 'white' : '#344e41',
-                border: '2px solid #a3b18a',
+                border: 'none',
                 borderRadius: '8px',
                 cursor: 'pointer',
-                fontWeight: '600'
+                fontWeight: '600',
+                fontSize: '1rem',
+                transition: 'all 0.3s',
+                boxShadow: loginType === 'user' ? '0 2px 8px rgba(88,129,87,0.3)' : 'none'
               }}
             >
-              User Login
+              👤 User
             </button>
             <button
               type="button"
               onClick={() => setLoginType('admin')}
               style={{
                 flex: 1,
-                padding: '10px',
-                background: loginType === 'admin' ? '#588157' : '#e8f0ea',
+                padding: '12px',
+                background: loginType === 'admin' ? '#588157' : 'transparent',
                 color: loginType === 'admin' ? 'white' : '#344e41',
-                border: '2px solid #a3b18a',
+                border: 'none',
                 borderRadius: '8px',
                 cursor: 'pointer',
-                fontWeight: '600'
+                fontWeight: '600',
+                fontSize: '1rem',
+                transition: 'all 0.3s',
+                boxShadow: loginType === 'admin' ? '0 2px 8px rgba(88,129,87,0.3)' : 'none'
               }}
             >
-              Admin Login
+              ⚙️ Admin
             </button>
           </div>
         )}
@@ -94,14 +147,9 @@ function Login({ setUser }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              style={{
-                width: '100%',
-                padding: '12px',
-                margin: '10px 0',
-                border: '2px solid #a3b18a',
-                borderRadius: '8px',
-                fontSize: '1rem'
-              }}
+              style={inputStyle}
+              onFocus={(e) => e.target.style.border = '2px solid #588157'}
+              onBlur={(e) => e.target.style.border = '2px solid #ddd'}
             />
           )}
           <input
@@ -110,14 +158,9 @@ function Login({ setUser }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={{
-              width: '100%',
-              padding: '12px',
-              margin: '10px 0',
-              border: '2px solid #a3b18a',
-              borderRadius: '8px',
-              fontSize: '1rem'
-            }}
+            style={inputStyle}
+            onFocus={(e) => e.target.style.border = '2px solid #588157'}
+            onBlur={(e) => e.target.style.border = '2px solid #ddd'}
           />
           
           <input
@@ -126,51 +169,63 @@ function Login({ setUser }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={{
-              width: '100%',
-              padding: '12px',
-              margin: '10px 0',
-              border: '2px solid #a3b18a',
-              borderRadius: '8px',
-              fontSize: '1rem'
-            }}
+            style={inputStyle}
+            onFocus={(e) => e.target.style.border = '2px solid #588157'}
+            onBlur={(e) => e.target.style.border = '2px solid #ddd'}
           />
           
           <button
             type="submit"
             style={{
               width: '100%',
-              background: '#a3b18a',
+              background: 'linear-gradient(135deg, #588157 0%, #3a5a40 100%)',
               color: 'white',
               border: 'none',
-              padding: '12px',
-              borderRadius: '8px',
-              fontSize: '1rem',
+              padding: '15px',
+              borderRadius: '10px',
+              fontSize: '1.1rem',
               cursor: 'pointer',
-              marginTop: '20px'
+              marginTop: '25px',
+              fontWeight: '600',
+              boxShadow: '0 4px 15px rgba(88,129,87,0.3)',
+              transition: 'transform 0.2s'
             }}
+            onMouseEnter={(e) => e.target.style.transform = 'translateY(-2px)'}
+            onMouseLeave={(e) => e.target.style.transform = 'translateY(0)'}
           >
             {isRegister ? 'Register' : 'Login'}
           </button>
         </form>
         
-        <p style={{ marginTop: '20px', textAlign: 'center', color: '#666' }}>
-          {isRegister ? 'Already have an account?' : "Don't have an account?"}
+        <div style={{ marginTop: '25px', textAlign: 'center', padding: '20px 0', borderTop: '1px solid #e0e0e0' }}>
+          <p style={{ color: '#666', margin: '0 0 10px 0', fontSize: '0.95rem' }}>
+            {isRegister ? 'Already have an account?' : "Don't have an account?"}
+          </p>
           <button
             onClick={() => setIsRegister(!isRegister)}
             style={{
               background: 'none',
-              border: 'none',
+              border: '2px solid #588157',
               color: '#588157',
               cursor: 'pointer',
               fontWeight: '600',
-              marginLeft: '5px',
-              textDecoration: 'underline'
+              padding: '10px 30px',
+              borderRadius: '8px',
+              fontSize: '1rem',
+              transition: 'all 0.3s'
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.background = '#588157';
+              e.target.style.color = 'white';
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.background = 'none';
+              e.target.style.color = '#588157';
             }}
           >
-            {isRegister ? 'Login' : 'Register'}
+            {isRegister ? 'Login Here' : 'Create Account'}
           </button>
-        </p>
+        </div>
       </div>
     </div>
   );

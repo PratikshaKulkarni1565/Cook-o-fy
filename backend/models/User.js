@@ -6,6 +6,7 @@ const UserSchema = new mongoose.Schema({
   password: { type: String, required: true },
   role: { type: String, enum: ['user', 'admin'], default: 'user' },
   favorites: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Recipe' }],
+  savedRecipes: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Recipe' }],
   createdAt: { type: Date, default: Date.now }
 });
 

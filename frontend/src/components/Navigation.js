@@ -13,6 +13,7 @@ function Navigation({ user, onLogout }) {
           <Link to="/recipes/cravings" className="nav-link">Cravings</Link>
           <Link to="/recipes/healthy" className="nav-link">Healthy</Link>
           <Link to="/recipes/desserts" className="nav-link">Desserts</Link>
+          <Link to="/profile" className="nav-link">👤 Profile</Link>
           {user && user.role === 'admin' && (
             <>
               <Link to="/upload" className="nav-link">📤 Upload</Link>
